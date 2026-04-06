@@ -1,0 +1,72 @@
+unit URel_Cidades;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Datasnap.DBClient,
+  Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls, RLReport;
+
+type
+  TRel_Cidades = class(TForm)
+    Panel1: TPanel;
+    RadioGroup1: TRadioGroup;
+    btnGerar: TBitBtn;
+    btnSair: TBitBtn;
+    Cidades: TClientDataSet;
+    CidadesCODIGO: TIntegerField;
+    sCidades: TDataSource;
+    RLReport1: TRLReport;
+    RLBand1: TRLBand;
+    RLLabel1: TRLLabel;
+    RLSystemInfo1: TRLSystemInfo;
+    RLBand2: TRLBand;
+    RLLabel2: TRLLabel;
+    RLLabel3: TRLLabel;
+    RLLabel4: TRLLabel;
+    RLLabel5: TRLLabel;
+    RLLabel6: TRLLabel;
+    RLBand3: TRLBand;
+    RLDBText1: TRLDBText;
+    RLDBText2: TRLDBText;
+    RLDBText3: TRLDBText;
+    RLDBText4: TRLDBText;
+    RLDBText5: TRLDBText;
+    RLBand4: TRLBand;
+    RLDBResult1: TRLDBResult;
+    CidadesNOME: TStringField;
+    CidadesESTADO: TStringField;
+    CidadesCEPINICIAL: TStringField;
+    CidadesCEPFINAL: TStringField;
+    procedure btnGerarClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure MontaSQL;
+  public
+    { Public declarations }
+  end;
+
+var
+  Rel_Cidades: TRel_Cidades;
+
+implementation
+
+{$R *.dfm}
+
+uses UDados;
+
+procedure TRel_Cidades.btnGerarClick(Sender: TObject);
+begin
+  MontaSQL;
+end;
+
+procedure TRel_Cidades.MontaSQL;
+var SQL: String;
+begin
+  SQL := ' select codigo, nome, estado, cepinicial, cepfinal'
+       + ' from CIDADES';
+
+  Cidades.Data := Dados.LerSQL(SQL);
+end;
+
+end.

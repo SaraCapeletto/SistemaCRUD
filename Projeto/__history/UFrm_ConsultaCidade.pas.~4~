@@ -1,0 +1,99 @@
+unit UFrm_ConsultaCidade;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Datasnap.DBClient, Data.Win.ADODB;
+
+type
+  TRetornoConsultaCidade = record
+    Codigo: Integer;
+    Nome: String;
+  end;
+
+type
+  TFrm_ConsultaCidade = class(TForm)
+    DBGrid1: TDBGrid;
+    sCidades: TDataSource;
+    Cidades: TADOQuery;
+    CidadesCODIGO: TIntegerField;
+    CidadesNOME: TStringField;
+    CidadesESTADO: TStringField;
+    CidadesCEPINICIAL: TStringField;
+    CidadesCEPFINAL: TStringField;
+    procedure FormCreate(Sender: TObject);
+    procedure DBGrid1DblClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure BuscaCidades;
+  public
+    { Public declarations }
+    RConsultaCidade: TRetornoConsultaCidade;
+  end;
+
+var
+  Frm_ConsultaCidade: TFrm_ConsultaCidade;
+
+function RetornoConsultaCidade: TRetornoConsultaCidade;
+
+implementation
+
+{$R *.dfm}
+
+uses UDados;
+
+{ TFrm_ConsultaCidade }
+
+function RetornoConsultaCidade: TRetornoConsultaCidade;
+begin
+  with TFrm_ConsultaCidade.Create(Application) do
+  begin
+    try
+      ShowModal;
+      {Result.Codigo := RConsultaCidade.Codigo;
+      Result.Nome   := RConsultaCidade.Nome;}
+      Result := RConsultaCidade;
+    finally
+      Free;
+    end;
+  end;
+end;
+
+procedure TFrm_ConsultaCidade.BuscaCidades;
+begin
+  try
+    Cidades.Close;
+    Cidades.SQL.Text := 'select * from CIDADES';
+    Cidades.Open;
+  except
+
+  end;
+end;
+
+procedure TFrm_ConsultaCidade.DBGrid1DblClick(Sender: TObject);
+begin
+  if Cidades.RecordCount > 0 then
+  begin
+    RConsultaCidade.Codigo := CidadesCODIGO.AsInteger;
+    RConsultaCidade.Nome   := CidadesNOME.AsString;
+  end
+  else
+  begin
+    RConsultaCidade.Codigo := 0;
+    RConsultaCidade.Nome   := '';
+  end;
+
+  Close;
+end;
+
+procedure TFrm_ConsultaCidade.FormCreate(Sender: TObject);
+begin
+  RConsultaCidade.Codigo := 0;
+  RConsultaCidade.Nome   := '';
+
+  BuscaCidades;
+end;
+
+end.

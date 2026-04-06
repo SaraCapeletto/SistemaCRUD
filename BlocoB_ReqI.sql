@@ -1,0 +1,47 @@
+CREATE PROCEDURE SP_GERENCIARCLIENTE
+@Operacao VARCHAR(10), --Inserir, atualizar ou excluir cliente
+@Codigo int,
+@Nome VARCHAR(100),
+@CpfCnpj VARCHAR(14),
+@Fone VARCHAR(13),
+@Endereco VARCHAR(100),
+@Bairro VARCHAR(40),
+@Complemento VARCHAR(100),
+@Cep VARCHAR(10),
+@CodCidade int,
+@Email VARCHAR(100)
+AS
+BEGIN
+	BEGIN TRY
+		SET NOCOUNT ON;
+
+		BEGIN TRANSACTION;
+
+		IF UPPER(@Operacao) = 'INSERT'
+		BEGIN
+			INSERT INTO CLIENTES(NOME,CPFCNPJ,FONE,ENDERECO,BAIRRO,COMPLEMENTO,CEP,CODCIDADE,EMAIL) 
+			VALUES (@Nome,@CpfCnpj,@Fone,@Endereco,@Bairro,@Complemento,@Cep,@CodCidade,@Email);
+		END
+
+		ELSE IF UPPER(@Operacao) = 'UPDATE'
+		BEGIN
+			UPDATE CLIENTES SET NOME = @Nome,CPFCNPJ = @CpfCnpj,FONE = @Fone,ENDERECO = @Endereco,BAIRRO = @Bairro,
+			COMPLEMENTO = @Complemento,CEP = @Cep,CODCIDADE = @CodCidade,EMAIL = @Email
+			WHERE CODIGO = @Codigo;
+		END
+
+		ELSE IF UPPER(@Operacao) = 'DELETE'
+		BEGIN
+			DELETE FROM CLIENTES WHERE CODIGO = @Codigo;
+		END		
+
+		COMMIT TRANSACTION;
+
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0 --Erro
+			ROLLBACK TRANSACTION;
+
+		SELECT ERROR_MESSAGE() as MensagemErro;
+	END CATCH
+END;

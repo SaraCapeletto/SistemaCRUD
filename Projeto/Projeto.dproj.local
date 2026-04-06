@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2026/04/05 13:59:29.000.840,=D:\Programas\Delphi13\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:24:21.000.801,D:\Programas\Delphi13\Projeto\UDados.dfm=D:\Programas\Delphi13\Unit1.dfm</Transaction>
+    <Transaction>2026/04/05 14:24:21.000.801,D:\Programas\Delphi13\Projeto\UDados.pas=D:\Programas\Delphi13\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:24:25.000.820,D:\Programas\Delphi13\Projeto\Projeto.dproj=D:\Programas\Delphi13\Project1.dproj</Transaction>
+    <Transaction>2026/04/05 14:25:26.000.466,D:\Programas\Delphi13\Projeto\UDados.pas=</Transaction>
+    <Transaction>2026/04/05 14:25:30.000.763,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:26:43.000.482,D:\Programas\Delphi13\Projeto\UDados.dfm=D:\Programas\Delphi13\Projeto\Unit1.dfm</Transaction>
+    <Transaction>2026/04/05 14:26:43.000.482,D:\Programas\Delphi13\Projeto\UDados.pas=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:27:05.000.357,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:39:45.000.678,D:\Programas\Delphi13\Projeto\UFrm_Conexao.pas=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:39:45.000.678,D:\Programas\Delphi13\Projeto\UFrm_Conexao.dfm=D:\Programas\Delphi13\Projeto\Unit1.dfm</Transaction>
+    <Transaction>2026/04/05 14:46:21.000.724,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 14:46:51.000.014,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 15:03:18.000.336,D:\Programas\Delphi13\Projeto\URel_Cidades.dfm=D:\Programas\Delphi13\Projeto\Unit1.dfm</Transaction>
+    <Transaction>2026/04/05 15:03:18.000.336,D:\Programas\Delphi13\Projeto\URel_Cidades.pas=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 15:05:28.000.361,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 15:05:54.000.416,D:\Programas\Delphi13\Projeto\Unit1.pas=D:\Programas\Delphi13\Projeto\UFrm_Inicial.pas</Transaction>
+    <Transaction>2026/04/05 15:05:54.000.416,D:\Programas\Delphi13\Projeto\Unit1.dfm=D:\Programas\Delphi13\Projeto\UFrm_Inicial.dfm</Transaction>
+    <Transaction>2026/04/05 15:07:57.000.330,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 15:08:36.000.118,D:\Programas\Delphi13\Projeto\Unit1.pas=D:\Programas\Delphi13\Projeto\UFrm_Cidade.pas</Transaction>
+    <Transaction>2026/04/05 15:08:36.000.118,D:\Programas\Delphi13\Projeto\Unit1.dfm=D:\Programas\Delphi13\Projeto\UFrm_Cidade.dfm</Transaction>
+    <Transaction>2026/04/05 15:08:41.000.080,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 15:09:13.000.093,D:\Programas\Delphi13\Projeto\Unit1.dfm=D:\Programas\Delphi13\Projeto\UFrm_Cliente.dfm</Transaction>
+    <Transaction>2026/04/05 15:09:13.000.093,D:\Programas\Delphi13\Projeto\Unit1.pas=D:\Programas\Delphi13\Projeto\UFrm_Cliente.pas</Transaction>
+    <Transaction>2026/04/05 15:58:15.000.393,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 15:59:31.000.105,D:\Programas\Delphi13\Projeto\Unit1.dfm=D:\Programas\Delphi13\Projeto\UFrm_Consulta.dfm</Transaction>
+    <Transaction>2026/04/05 15:59:31.000.105,D:\Programas\Delphi13\Projeto\Unit1.pas=D:\Programas\Delphi13\Projeto\UFrm_Consulta.pas</Transaction>
+    <Transaction>2026/04/05 16:02:33.000.522,D:\Programas\Delphi13\Projeto\UFrm_Consulta.pas=D:\Programas\Delphi13\Projeto\UFrm_ConsultaCidade.pas</Transaction>
+    <Transaction>2026/04/05 16:02:33.000.522,D:\Programas\Delphi13\Projeto\UFrm_Consulta.dfm=D:\Programas\Delphi13\Projeto\UFrm_ConsultaCidade.dfm</Transaction>
+    <Transaction>2026/04/05 16:53:36.000.811,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 16:57:57.000.040,D:\Programas\Delphi13\Projeto\Unit1.dfm=D:\Programas\Delphi13\Projeto\URel_ClienteCidade.dfm</Transaction>
+    <Transaction>2026/04/05 16:57:57.000.040,D:\Programas\Delphi13\Projeto\Unit1.pas=D:\Programas\Delphi13\Projeto\URel_ClienteCidade.pas</Transaction>
+    <Transaction>2026/04/05 20:58:03.000.933,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/05 21:00:44.000.663,D:\Programas\Delphi13\Projeto\UFrm_ConsultaCliente.dfm=D:\Programas\Delphi13\Projeto\Unit1.dfm</Transaction>
+    <Transaction>2026/04/05 21:00:44.000.663,D:\Programas\Delphi13\Projeto\UFrm_ConsultaCliente.pas=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/06 09:45:27.000.078,=D:\Programas\Delphi13\Projeto\Unit1.pas</Transaction>
+    <Transaction>2026/04/06 09:45:36.000.000,D:\Programas\Delphi13\Projeto\Unit1.pas=D:\Programas\Delphi13\Projeto\UFuncoes.pas</Transaction>
+  </Transactions>
+</BorlandProject>

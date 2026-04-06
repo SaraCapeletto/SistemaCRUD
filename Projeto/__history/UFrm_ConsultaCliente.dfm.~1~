@@ -1,0 +1,43 @@
+object Frm_ConsultaCliente: TFrm_ConsultaCliente
+  Left = 0
+  Top = 0
+  Caption = 'Frm_ConsultaCliente'
+  ClientHeight = 441
+  ClientWidth = 624
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object DBGrid1: TDBGrid
+    Left = 0
+    Top = 0
+    Width = 624
+    Height = 441
+    Align = alClient
+    TabOrder = 0
+    TitleFont.Charset = DEFAULT_CHARSET
+    TitleFont.Color = clWindowText
+    TitleFont.Height = -12
+    TitleFont.Name = 'Segoe UI'
+    TitleFont.Style = []
+  end
+  object Clientes: TADOQuery
+    Parameters = <>
+    SQL.Strings = (
+      
+        'SELECT C.CODIGO, C.NOME, C.CPFCNPJ, C.FONE, C.ENDERECO, C.BAIRRO' +
+        ', C.CEP, CI.NOME CIDADE, CI.ESTADO'
+      'FROM CLIENTES c'
+      'LEFT JOIN CIDADES CI ON (CI.CODIGO = C.CODCIDADE)')
+    Left = 264
+    Top = 160
+  end
+  object sClientes: TDataSource
+    DataSet = Clientes
+    Left = 368
+    Top = 256
+  end
+end

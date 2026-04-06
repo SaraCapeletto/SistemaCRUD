@@ -1,0 +1,68 @@
+object Frm_Inicial: TFrm_Inicial
+  Left = 0
+  Top = 0
+  Caption = 'Frm_Inicial'
+  ClientHeight = 441
+  ClientWidth = 624
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  TextHeight = 15
+  object ActionMainMenuBar1: TActionMainMenuBar
+    Left = 0
+    Top = 0
+    Width = 624
+    Height = 25
+    ActionManager = ActionManager1
+    Caption = 'ActionMainMenuBar1'
+    Color = clMenuBar
+    ColorMap.DisabledFontColor = 10461087
+    ColorMap.HighlightColor = clWhite
+    ColorMap.BtnSelectedFont = clBlack
+    ColorMap.UnusedColor = clWhite
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -12
+    Font.Name = 'Segoe UI'
+    Font.Style = []
+    Spacing = 0
+    ExplicitLeft = 72
+    ExplicitTop = 40
+    ExplicitWidth = 150
+    ExplicitHeight = 29
+  end
+  object ActionManager1: TActionManager
+    ActionBars = <
+      item
+        Items = <
+          item
+            Action = acCidade
+            Caption = '&Cidades'
+          end
+          item
+            Action = acCliente
+            Caption = 'C&lientes'
+          end
+          item
+            Action = acRelatorioCidades
+          end>
+        ActionBar = ActionMainMenuBar1
+      end>
+    Left = 104
+    Top = 72
+    StyleName = 'XP Style'
+    object acCliente: TAction
+      Caption = 'Clientes'
+    end
+    object acCidade: TAction
+      Caption = 'Cidades'
+    end
+    object acRelatorioCidades: TAction
+      Caption = 'Listagem de cidades'
+      OnExecute = acRelatorioCidadesExecute
+    end
+  end
+end

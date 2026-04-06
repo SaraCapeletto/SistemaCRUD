@@ -1,0 +1,59 @@
+unit UFrm_ConsultaCliente;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Data.Win.ADODB;
+
+type
+  TFrm_ConsultaCliente = class(TForm)
+    DBGrid1: TDBGrid;
+    Clientes: TADOQuery;
+    sClientes: TDataSource;
+    ClientesCODIGO: TIntegerField;
+    ClientesNOME: TStringField;
+    ClientesCPFCNPJ: TStringField;
+    ClientesFONE: TStringField;
+    ClientesENDERECO: TStringField;
+    ClientesBAIRRO: TStringField;
+    ClientesCEP: TStringField;
+    ClientesCIDADE: TStringField;
+    ClientesESTADO: TStringField;
+    procedure FormCreate(Sender: TObject);
+  private
+    { Private declarations }
+    procedure BuscaClientes;
+  public
+    { Public declarations }
+  end;
+
+var
+  Frm_ConsultaCliente: TFrm_ConsultaCliente;
+
+implementation
+
+{$R *.dfm}
+
+uses UDados;
+
+{ TFrm_ConsultaCliente }
+
+procedure TFrm_ConsultaCliente.BuscaClientes;
+begin
+  try
+    Clientes.Close;
+    Clientes.SQL.Text := 'select * from CLIENTES';
+    Clientes.Open;
+  except
+    MessageDlg('Erro ao consultar Clientes.',mtError,[mbOk],0);
+  end;
+end;
+
+procedure TFrm_ConsultaCliente.FormCreate(Sender: TObject);
+begin
+  BuscaClientes;
+end;
+
+end.

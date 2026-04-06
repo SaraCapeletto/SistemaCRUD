@@ -1,0 +1,63 @@
+unit UFrm_ConsultaCidade;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Data.DB, Vcl.Grids, Vcl.DBGrids,
+  Datasnap.DBClient, Data.Win.ADODB;
+
+type
+  TFrm_ConsultaCidade = class(TForm)
+    DBGrid1: TDBGrid;
+    sCidades: TDataSource;
+    Cidades: TADOQuery;
+    procedure FormCreate(Sender: TObject);
+    procedure DBGrid1DblClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure BuscaCidades;
+  public
+    { Public declarations }
+    CodigoCidade: Integer;
+  end;
+
+var
+  Frm_ConsultaCidade: TFrm_ConsultaCidade;
+
+implementation
+
+{$R *.dfm}
+
+uses UDados;
+
+{ TFrm_ConsultaCidade }
+
+procedure TFrm_ConsultaCidade.BuscaCidades;
+begin
+  try
+    Cidades.Close;
+    Cidades.SQL.Text := 'select * from CIDADES';
+    Cidades.Open;
+  except
+
+  end;
+end;
+
+procedure TFrm_ConsultaCidade.DBGrid1DblClick(Sender: TObject);
+begin
+  if Cidades.RecordCount > 0 then
+    CodigoCidade := Cidades.FieldByName('codigo').ASInteger
+  else
+    CodigoCidade := 0;
+
+  Close;
+end;
+
+procedure TFrm_ConsultaCidade.FormCreate(Sender: TObject);
+begin
+  CodigoCidade := 0;
+  BuscaCidades;
+end;
+
+end.

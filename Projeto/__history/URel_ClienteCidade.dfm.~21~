@@ -1,0 +1,638 @@
+object Rel_ClienteCidade: TRel_ClienteCidade
+  Left = 0
+  Top = 0
+  Hint = 'Gerar excel'
+  BorderIcons = [biSystemMenu]
+  Caption = 'Relat'#243'rio de Clientes por Cidade'
+  ClientHeight = 200
+  ClientWidth = 328
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -12
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Visible = True
+  TextHeight = 15
+  object Relatorio: TRLReport
+    Left = 47
+    Top = 238
+    Width = 794
+    Height = 1123
+    DataSource = sClientes
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Arial'
+    Font.Style = []
+    object RLBand1: TRLBand
+      Left = 38
+      Top = 38
+      Width = 718
+      Height = 25
+      BandType = btColumnHeader
+      Borders.Sides = sdCustom
+      Borders.DrawLeft = True
+      Borders.DrawTop = True
+      Borders.DrawRight = True
+      Borders.DrawBottom = True
+      object RLLabel1: TRLLabel
+        Left = 234
+        Top = 1
+        Width = 250
+        Height = 19
+        Align = faCenterTop
+        Alignment = taCenter
+        Caption = 'Relat'#243'rio de Clientes por Cidade'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLSystemInfo1: TRLSystemInfo
+        Left = 639
+        Top = 1
+        Width = 78
+        Height = 16
+        Alignment = taRightJustify
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Text = 'Data: '
+      end
+    end
+    object RLBand2: TRLBand
+      Left = 38
+      Top = 63
+      Width = 718
+      Height = 18
+      BandType = btColumnHeader
+      Borders.Sides = sdCustom
+      Borders.DrawLeft = False
+      Borders.DrawTop = False
+      Borders.DrawRight = False
+      Borders.DrawBottom = True
+      object RLLabel2: TRLLabel
+        Left = 0
+        Top = 1
+        Width = 67
+        Height = 16
+        Caption = 'C'#243'digo'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel3: TRLLabel
+        Left = 75
+        Top = 1
+        Width = 345
+        Height = 16
+        Caption = 'Nome'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel4: TRLLabel
+        Left = 434
+        Top = 1
+        Width = 90
+        Height = 16
+        Caption = 'CPF/CNPJ'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel5: TRLLabel
+        Left = 537
+        Top = 1
+        Width = 86
+        Height = 16
+        Alignment = taCenter
+        Caption = 'Telefone'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object RLLabel6: TRLLabel
+        Left = 631
+        Top = 1
+        Width = 73
+        Height = 16
+        Alignment = taCenter
+        Caption = 'CEP '
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+    end
+    object RLBand4: TRLBand
+      Left = 38
+      Top = 154
+      Width = 718
+      Height = 18
+      BandType = btSummary
+      Borders.Sides = sdCustom
+      Borders.DrawLeft = False
+      Borders.DrawTop = True
+      Borders.DrawRight = False
+      Borders.DrawBottom = False
+      object RLDBResult1: TRLDBResult
+        Left = 0
+        Top = 1
+        Width = 154
+        Height = 16
+        Info = riCount
+        Text = 'Qtde de registros: '
+      end
+    end
+    object RLGroup1: TRLGroup
+      Left = 38
+      Top = 81
+      Width = 718
+      Height = 73
+      DataFields = 'ESTADO'
+      object RLBand5: TRLBand
+        Left = 0
+        Top = 0
+        Width = 718
+        Height = 18
+        BandType = btTitle
+        Color = clScrollBar
+        ParentColor = False
+        Transparent = False
+        object RLLabel7: TRLLabel
+          Left = 0
+          Top = 1
+          Width = 50
+          Height = 16
+          Alignment = taRightJustify
+          Caption = 'Estado:'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          ParentFont = False
+          Transparent = False
+        end
+        object RLDBText6: TRLDBText
+          Left = 55
+          Top = 1
+          Width = 203
+          Height = 16
+          AutoSize = False
+          DataField = 'ESTADO'
+          DataSource = sClientes
+          Text = ''
+          Transparent = False
+          BeforePrint = RLDBText6BeforePrint
+        end
+      end
+      object RLGroup2: TRLGroup
+        Left = 0
+        Top = 18
+        Width = 718
+        Height = 47
+        DataFields = 'ESTADO;CIDADE;CODCIDADE'
+        object RLBand6: TRLBand
+          Left = 0
+          Top = 0
+          Width = 718
+          Height = 18
+          BandType = btTitle
+          Color = clBtnFace
+          ParentColor = False
+          Transparent = False
+          object RLLabel8: TRLLabel
+            Left = 0
+            Top = 1
+            Width = 53
+            Height = 16
+            Alignment = taRightJustify
+            Caption = 'Cidade:'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clBlack
+            Font.Height = -13
+            Font.Name = 'Arial'
+            Font.Style = [fsBold]
+            ParentFont = False
+            Transparent = False
+          end
+          object RLDBText7: TRLDBText
+            Left = 55
+            Top = 1
+            Width = 203
+            Height = 16
+            AutoSize = False
+            DataField = 'CIDADE'
+            DataSource = sClientes
+            Text = ''
+            Transparent = False
+            BeforePrint = RLDBText7BeforePrint
+          end
+        end
+        object RLBand3: TRLBand
+          Left = 0
+          Top = 18
+          Width = 718
+          Height = 18
+          object RLDBText1: TRLDBText
+            Left = 0
+            Top = 1
+            Width = 67
+            Height = 16
+            AutoSize = False
+            DataField = 'CODIGO'
+            DataSource = sClientes
+            Text = ''
+          end
+          object RLDBText2: TRLDBText
+            Left = 75
+            Top = 1
+            Width = 345
+            Height = 16
+            AutoSize = False
+            DataField = 'NOME'
+            DataSource = sClientes
+            Text = ''
+          end
+          object RLDBText3: TRLDBText
+            Left = 434
+            Top = 1
+            Width = 90
+            Height = 16
+            AutoSize = False
+            DataField = 'CPFCNPJ'
+            DataSource = sClientes
+            Text = ''
+          end
+          object RLDBText4: TRLDBText
+            Left = 537
+            Top = 1
+            Width = 86
+            Height = 16
+            Alignment = taCenter
+            AutoSize = False
+            DataField = 'FONE'
+            DataSource = sClientes
+            Text = ''
+          end
+          object RLDBText5: TRLDBText
+            Left = 631
+            Top = 1
+            Width = 73
+            Height = 16
+            Alignment = taCenter
+            AutoSize = False
+            DataField = 'CEP'
+            DataSource = sClientes
+            Text = ''
+          end
+        end
+      end
+    end
+  end
+  object Panel1: TPanel
+    Left = -8
+    Top = 0
+    Width = 337
+    Height = 201
+    TabOrder = 1
+    object btnGerar: TBitBtn
+      Left = 84
+      Top = 156
+      Width = 75
+      Height = 25
+      Caption = 'Gerar'
+      TabOrder = 0
+      OnClick = btnGerarClick
+    end
+    object btnSair: TBitBtn
+      Left = 176
+      Top = 156
+      Width = 75
+      Height = 25
+      Caption = 'Sair'
+      TabOrder = 1
+      OnClick = btnSairClick
+    end
+    object GroupBox1: TGroupBox
+      Left = 26
+      Top = 13
+      Width = 291
+      Height = 135
+      Caption = 'Filtros:'
+      Font.Charset = ANSI_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -12
+      Font.Name = 'Arial'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      object Label3: TLabel
+        Left = 73
+        Top = 86
+        Width = 42
+        Height = 15
+        Caption = 'Estado:'
+      end
+      object Label2: TLabel
+        Left = 29
+        Top = 59
+        Width = 86
+        Height = 15
+        Caption = 'C'#243'digo Cidade:'
+      end
+      object Label1: TLabel
+        Left = 29
+        Top = 31
+        Width = 85
+        Height = 15
+        Caption = 'C'#243'digo Cliente:'
+      end
+      object sbExcel: TSpeedButton
+        Left = 229
+        Top = 103
+        Width = 17
+        Height = 21
+        Hint = 'Gerar excel'
+        Glyph.Data = {
+          42090000424D4209000000000000420000002800000018000000180000000100
+          20000300000000090000130B0000130B000000000000000000000000FF0000FF
+          0000FF0000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000367F360E327D2D3D317B2E6D327C2D9E317D2DCE327D2D7A0000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000002D782D11337B2E3C327C2D6F327C
+          2DA2327C2DD5327C2EFD327D2EFF327D2EFF327D2EFF327D2EFF317D2D800000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF327D
+          2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF41963DFF50AF
+          4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF4FAF4BEC000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF327D
+          2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF41963DFF50AF
+          4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF327D
+          2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF6DAA6AFFA8D7
+          A6FF50AF4CFFA8D7A6FFA8D7A6FFA8D7A6FF7CC379FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF337E2FFF94BB92FF98BE
+          96FF347E30FF327D2EFF6FA46CFF9FC29DFF52914FFF327D2EFF98BE96FFFFFF
+          FFFF50AF4CFFFFFFFFFFFFFFFFFFFFFFFFFFA8D7A6FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF87B385FFFFFF
+          FFFF7BAB79FF3C8338FFEDF3ECFFDBE8DAFF357F31FF327D2EFF41963DFF50AF
+          4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF347E30FFD0E1
+          CFFFE4EEE4FF9ABF98FFFDFEFDFF5F9A5CFF327D2EFF327D2EFF98BE96FFFFFF
+          FFFF50AF4CFFFFFFFFFFFFFFFFFFFFFFFFFFA8D7A6FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF5492
+          50FFF9FBF9FFFAFCFAFFADCBABFF327D2EFF327D2EFF327D2EFF6DAA6AFFA8D7
+          A6FF50AF4CFFA8D7A6FFA8D7A6FFA8D7A6FF7CC379FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF4F8F
+          4CFFF9FBF9FFFCFDFCFFA5C6A3FF327D2EFF327D2EFF327D2EFF6DAA6AFFA8D7
+          A6FF50AF4CFFA8D7A6FFA8D7A6FFA8D7A6FF7CC379FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFFC0D7
+          BFFFF4F8F4FF97BD95FFFCFDFCFF579454FF327D2EFF327D2EFF98BE96FFFFFF
+          FFFF50AF4CFFFFFFFFFFFFFFFFFFFFFFFFFFA8D7A6FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF69A066FFFFFF
+          FFFF9FC29DFF388135FFE8F0E7FFD0E1CFFF337E2FFF327D2EFF41963DFF50AF
+          4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF76A873FF92BA
+          90FF448840FF327D2EFF659D62FF92BA90FF468A42FF327D2EFF98BE96FFFFFF
+          FFFF50AF4CFFFFFFFFFFFFFFFFFFFFFFFFFFA8D7A6FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF327D
+          2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF6DAA6AFFA8D7
+          A6FF50AF4CFFA8D7A6FFA8D7A6FFA8D7A6FF7CC379FF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF327D
+          2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF41963DFF50AF
+          4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF000000000000
+          000000000000000000000000000000000000327D2EFF327D2EFF327D2EFF327D
+          2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF327D2EFF41963DFF50AF
+          4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF50AF4CFF4FAF4BEC000000000000
+          0000000000000000000000000000000000002D782D11337B2E3C327C2D6F327C
+          2DA2327C2DD5327C2EFD327D2EFF327D2EFF327D2EFF327D2EFF317D2D800000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000003A75270D337B2E3C327D2D66317C2D91317C2DC4317C2D770000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000}
+        Layout = blGlyphTop
+        Transparent = False
+        OnClick = sbExcelClick
+      end
+      object SpeedButton1: TSpeedButton
+        Left = 258
+        Top = 103
+        Width = 16
+        Height = 20
+        Hint = 'Gerar PDF'
+        Glyph.Data = {
+          42090000424D4209000000000000420000002800000018000000180000000100
+          20000300000000090000130B0000130B000000000000000000000000FF0000FF
+          0000FF0000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000002156FF882156FF882156
+          FF882156FF882156FF882156FF882156FF882156FF882156FF882156FF882156
+          FF882156FF882156FF882156FF882156FF882156FF8800000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF688CFFFF6C8FFFFF2358FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFFF7F9FFFFFFFFFFFF95AFFFFF2257FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF6D90FFFFF1F4FFFFFDFEFFFF5981FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF3264FFFFA7BCFFFFFCFDFFFFBCCCFFFF6D90FFFF3162FFFF6D90
+          FFFFBDCDFFFFC2D1FFFF4773FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2559FFFFE0E7FFFFA3B9FFFFBBCBFFFFFEFEFFFFFFFF
+          FFFFF3F6FFFFF5F8FFFF7697FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF7E9DFFFFB3C5FFFFAABEFFFFB9CAFFFF4A75
+          FFFF678CFFFF5A82FFFF2358FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF3263FFFFF9FAFFFFDBE4FFFF2A5DFFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF265AFFFFEEF2FFFF7798FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF678CFFFFFFFFFFFF98B1FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF90ABFFFFEFF3FFFFB2C4FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF5D84FFFFF2F5FFFF7496FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF00000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF85A0
+          FDFFE7E9FBFFE7E9FBFFE7E9FBFFB1C1FCFF2A5CFFE000000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF85A0
+          FDFFE7E9FBFFE7E9FBFFB1C1FCFF295CFFE2255AFF2200000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF85A0
+          FDFFE7E9FBFFB1C1FCFF295CFFE2255AFF220000000000000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF85A0
+          FDFFB1C1FCFF295CFFE2255AFF22000000000000000000000000000000000000
+          000000000000000000000000000000000000000000002257FFFF2257FFFF2257
+          FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF2257FFFF537B
+          FEFF285CFFE2255AFF2200000000000000000000000000000000000000000000
+          000000000000000000000000000000000000000000002257FF772257FF772257
+          FF772257FF772257FF772257FF772257FF772257FF772257FF772257FF772257
+          FF771F57FF200000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          000000000000}
+        Layout = blGlyphTop
+        Transparent = False
+        OnClick = SpeedButton1Click
+      end
+      object EdEstado: TEdit
+        Left = 117
+        Top = 83
+        Width = 50
+        Height = 23
+        TabOrder = 0
+      end
+      object EdCidade: TEdit
+        Left = 117
+        Top = 56
+        Width = 77
+        Height = 23
+        TabOrder = 1
+      end
+      object EdCliente: TEdit
+        Left = 117
+        Top = 29
+        Width = 77
+        Height = 23
+        TabOrder = 2
+      end
+    end
+  end
+  object sClientes: TDataSource
+    DataSet = Clientes
+    Left = 376
+    Top = 104
+  end
+  object RLPDFFilter1: TRLPDFFilter
+    DocumentInfo.Creator = 
+      'FortesReport Community Edition v4.0.1.2 \251 Copyright '#169' 1999-20' +
+      '21 Fortes Inform'#225'tica'
+    DisplayName = 'Documento PDF'
+    Left = 576
+    Top = 32
+  end
+  object RLXLSFilter1: TRLXLSFilter
+    Options = [foOneSheetOnly]
+    DisplayName = 'Planilha Excel'
+    Left = 576
+    Top = 104
+  end
+  object SaveDialog1: TSaveDialog
+    Left = 472
+    Top = 32
+  end
+  object Clientes: TFDQuery
+    Connection = Dados.SQLConexao
+    SQL.Strings = (
+      
+        'SELECT C.NOME, C.CPFCNPJ, C.FONE, C.CEP, C.CODCIDADE, CI.NOME CI' +
+        'DADE, CI.ESTADO'
+      'from CLIENTES c'
+      'left join CIDADES ci on (ci.codigo = c.codcidade)')
+    Left = 376
+    Top = 32
+    object ClientesNOME: TStringField
+      FieldName = 'NOME'
+      Origin = 'NOME'
+      Size = 100
+    end
+    object ClientesCPFCNPJ: TStringField
+      FieldName = 'CPFCNPJ'
+      Origin = 'CPFCNPJ'
+      Size = 14
+    end
+    object ClientesFONE: TStringField
+      FieldName = 'FONE'
+      Origin = 'FONE'
+      Size = 13
+    end
+    object ClientesCEP: TStringField
+      FieldName = 'CEP'
+      Origin = 'CEP'
+      Size = 10
+    end
+    object ClientesCODCIDADE: TIntegerField
+      FieldName = 'CODCIDADE'
+      Origin = 'CODCIDADE'
+    end
+    object ClientesCIDADE: TStringField
+      FieldName = 'CIDADE'
+      Origin = 'CIDADE'
+      Size = 100
+    end
+    object ClientesESTADO: TStringField
+      FieldName = 'ESTADO'
+      Origin = 'ESTADO'
+      FixedChar = True
+      Size = 2
+    end
+  end
+end

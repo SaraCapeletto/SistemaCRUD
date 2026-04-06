@@ -1,0 +1,40 @@
+CREATE PROCEDURE SP_GERENCIARCIDADE
+@Operacao VARCHAR(10), --Inserir, atualizar ou excluir cidade
+@Codigo int,
+@Nome VARCHAR(100),
+@Estado CHAR(2),
+@CepInicial VARCHAR(10),
+@CepFinal VARCHAR(10)
+AS
+BEGIN
+	BEGIN TRY
+		SET NOCOUNT ON;
+
+		BEGIN TRANSACTION;
+
+		IF UPPER(@Operacao) = 'INSERT'
+		BEGIN
+			INSERT INTO CIDADES(NOME,ESTADO,CEPINICIAL,CEPFINAL) VALUES (@Nome,@Estado,@CepInicial,@CepFinal);
+		END
+
+		ELSE IF UPPER(@Operacao) = 'UPDATE'
+		BEGIN
+			UPDATE CIDADES SET NOME = @Nome, ESTADO = @Estado, CEPINICIAL = @CepInicial, CEPFINAL = @CepFinal
+			WHERE CODIGO = @Codigo;
+		END
+
+		ELSE IF UPPER(@Operacao) = 'DELETE'
+		BEGIN
+			DELETE FROM CIDADES WHERE CODIGO = @Codigo;
+		END		
+
+		COMMIT TRANSACTION;
+
+	END TRY
+	BEGIN CATCH
+		IF @@TRANCOUNT > 0 --Erro
+			ROLLBACK TRANSACTION;
+
+		SELECT ERROR_MESSAGE() as MensagemErro;
+	END CATCH
+END;

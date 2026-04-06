@@ -1,0 +1,28 @@
+object Dados: TDados
+  Height = 217
+  Width = 277
+  object SQLConexao: TADOConnection
+    ConnectionString = 
+      'Provider=SQLOLEDB.1;Integrated Security=SSPI;Persist Security In' +
+      'fo=False;User ID=sa;Initial Catalog=TESTE_TEC;Data Source=localh' +
+      'ost\SQLTESTE;'
+    LoginPrompt = False
+    Provider = 'SQLOLEDB.1'
+    Left = 56
+    Top = 40
+  end
+  object Query: TADOQuery
+    Connection = SQLConexao
+    CursorType = ctStatic
+    Parameters = <>
+    SQL.Strings = (
+      'select * from cidades')
+    Left = 144
+    Top = 40
+  end
+  object dsProvider: TDataSetProvider
+    DataSet = Query
+    Left = 112
+    Top = 120
+  end
+end
